@@ -1,0 +1,864 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+
+:root {
+  --ink: #0f172a;
+  --muted: #52637a;
+  --navy: #1e3a8a;
+  --navy-mid: #1d4ed8;
+  --navy-deep: #091326;
+  --sky-glow: #38bdf8;
+  --indigo-glow: #6366f1;
+  --line: rgba(30, 58, 138, 0.14);
+  --paper: rgba(255, 255, 255, 0.86);
+  --paper-hi: rgba(255, 255, 255, 0.96);
+  --bg: #eef3fb;
+
+  --shadow-3d: 0 22px 48px -18px rgba(9, 19, 38, 0.18), 0 6px 16px -6px rgba(30, 58, 138, 0.1);
+  --shadow-hover: 0 34px 70px -20px rgba(9, 19, 38, 0.28), 0 14px 30px -10px rgba(56, 189, 248, 0.2);
+  --shadow-btn: 0 12px 26px -6px rgba(30, 58, 138, 0.48);
+
+  --spring: cubic-bezier(0.22, 1.45, 0.36, 1);
+  --glide: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@property --orbit {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes orbitSpin {
+  to { --orbit: 360deg; }
+}
+
+@keyframes navyDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-36px, 28px, 0) scale(1.1); }
+}
+
+@keyframes navyDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(40px, -28px, 0) scale(1.12); }
+}
+
+@keyframes holoSweep {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes radarSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseBeacon {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.45; }
+}
+
+@keyframes tileDrop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font: 15px/1.7 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
+  min-height: 100dvh;
+  overflow-x: clip;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* هالات ضوئية كحلية وسماوية ثابتة الأبعاد في الخلفية */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(95px);
+}
+
+body::before {
+  width: 560px;
+  height: 560px;
+  top: -150px;
+  right: -130px;
+  background: radial-gradient(circle, rgba(30, 58, 138, 0.24), rgba(56, 189, 248, 0.14) 58%, transparent 75%);
+  animation: navyDriftA 18s ease-in-out infinite;
+}
+
+body::after {
+  width: 600px;
+  height: 600px;
+  bottom: -180px;
+  left: -140px;
+  background: radial-gradient(circle, rgba(15, 23, 42, 0.2), rgba(99, 102, 241, 0.14) 58%, transparent 75%);
+  animation: navyDriftB 22s ease-in-out infinite;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+/* =========================================================
+   الهيدر الكحلي الزجاجي العائم
+   ========================================================= */
+header {
+  position: sticky;
+  top: 12px;
+  z-index: 50;
+  margin-top: 12px;
+  padding-inline: 16px;
+}
+
+.wrap {
+  width: min(1280px, calc(100% - 48px));
+  margin: auto;
+}
+
+header .wrap {
+  position: relative;
+  background: var(--paper);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 24px;
+  padding-inline: 24px;
+  box-shadow:
+    0 20px 45px -16px rgba(9, 19, 38, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+header .wrap::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 25px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--orbit),
+    transparent 0%,
+    var(--sky-glow) 20%,
+    var(--navy) 42%,
+    var(--indigo-glow) 62%,
+    transparent 82%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.7;
+  animation: orbitSpin 8s linear infinite;
+}
+
+.line, .brand, nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.line {
+  justify-content: space-between;
+  min-height: 78px;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1e3a8a 0%, #091326 100%);
+  color: #fff;
+  font: 800 26px 'Plus Jakarta Sans', Arial, sans-serif;
+  box-shadow:
+    0 12px 24px -6px rgba(9, 19, 38, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transition: transform 0.4s var(--spring), box-shadow 0.3s ease;
+}
+
+.brand:hover .brand-icon {
+  transform: rotate(-6deg) scale(1.08);
+  box-shadow: 0 16px 30px -6px rgba(30, 58, 138, 0.55);
+}
+
+.brand b {
+  font: 800 24px 'Plus Jakarta Sans', Arial, sans-serif;
+  letter-spacing: -0.8px;
+  display: block;
+  direction: ltr;
+  text-align: right;
+  background: linear-gradient(120deg, var(--navy-deep), var(--navy), var(--sky-glow), var(--navy-deep));
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: holoSweep 7s ease infinite;
+}
+
+.dot {
+  color: var(--sky-glow);
+  -webkit-text-fill-color: var(--sky-glow);
+  display: inline-block;
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.7);
+  animation: pulseBeacon 2.2s ease-in-out infinite;
+}
+
+.brand small {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* =========================================================
+   المحتوى الرئيسي والعناوين
+   ========================================================= */
+main {
+  padding: 36px 0 72px;
+  animation: tileDrop 0.6s var(--glide) both;
+}
+
+h1 {
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.7px;
+  margin: 0 0 24px;
+  color: var(--navy-deep);
+  display: inline-block;
+  position: relative;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 70%;
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--navy-deep), var(--navy), var(--sky-glow));
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+}
+
+h2 {
+  font-size: 19px;
+  margin: 0 0 20px;
+  font-weight: 700;
+  color: var(--navy-deep);
+}
+
+/* =========================================================
+   الأقسام والبطاقات الكحلية الزجاجية
+   ========================================================= */
+section {
+  position: relative;
+  background: var(--paper-hi);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  border-radius: 26px;
+  padding: 28px;
+  margin: 0 0 24px;
+  box-shadow: var(--shadow-3d);
+  min-width: 0;
+  overflow: hidden;
+  animation: tileDrop 0.55s var(--glide) both;
+  transition: transform 0.35s var(--glide), box-shadow 0.35s var(--glide), border-color 0.3s ease;
+}
+
+section::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, var(--sky-glow), var(--navy), var(--indigo-glow), var(--sky-glow));
+  opacity: 0.45;
+  transition: opacity 0.3s ease, height 0.3s ease;
+}
+
+section::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(56, 189, 248, 0.14) 45%,
+    rgba(30, 58, 138, 0.14) 52%,
+    rgba(255, 255, 255, 0.55) 58%,
+    transparent 68%
+  );
+  transform: translateX(-35%) translateY(-10%);
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.75s var(--glide), opacity 0.4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  section:hover {
+    transform: translateY(-6px);
+    border-color: rgba(30, 58, 138, 0.35);
+    box-shadow: var(--shadow-hover);
+  }
+  section:hover::before {
+    opacity: 1;
+    height: 4px;
+  }
+  section:hover::after {
+    opacity: 1;
+    transform: translateX(35%) translateY(10%);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* =========================================================
+   كارت الرصيد (Hero) بلون كحلي عميق ورادار دوّار
+   ========================================================= */
+.hero {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.45), transparent 52%),
+    radial-gradient(circle at 88% 92%, rgba(99, 102, 241, 0.32), transparent 50%),
+    linear-gradient(145deg, #172e6b 0%, #091326 100%);
+  color: #dbeafe;
+  min-height: 255px;
+  padding: 34px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  box-shadow:
+    0 28px 56px -16px rgba(9, 19, 38, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero:hover {
+    transform: translateY(-7px);
+    box-shadow:
+      0 36px 70px -18px rgba(9, 19, 38, 0.6),
+      0 0 32px rgba(56, 189, 248, 0.25);
+  }
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  left: -75px;
+  bottom: -95px;
+  border: 1.5px dashed rgba(186, 230, 253, 0.3);
+  background: none;
+  opacity: 1;
+  inset-block-start: auto;
+  inset-inline: auto;
+  pointer-events: none;
+  animation: radarSpin 24s linear infinite;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto;
+  width: 185px;
+  height: 185px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  left: -50px;
+  bottom: -70px;
+  opacity: 1;
+  transform: none;
+  background: none;
+  box-shadow:
+    0 0 0 28px rgba(255, 255, 255, 0.04),
+    0 0 0 58px rgba(56, 189, 248, 0.06);
+  pointer-events: none;
+}
+
+.hero strong {
+  display: block;
+  font-size: 78px;
+  line-height: 1.2;
+  color: #ffffff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s var(--spring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero:hover strong {
+    transform: scale(1.04);
+  }
+}
+
+/* =========================================================
+   النماذج والحقول وزر Show/Hide Password
+   ========================================================= */
+form {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #2b3c58;
+  min-width: 0;
+}
+
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+  padding: 12px 14px;
+  min-height: 48px;
+  outline: none;
+  box-shadow: inset 0 2px 5px rgba(9, 19, 38, 0.03);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, background 0.2s ease;
+}
+
+input:hover, select:hover, textarea:hover {
+  background: #ffffff;
+  border-color: #93c5fd;
+}
+
+input:focus, select:focus, textarea:focus {
+  background: #ffffff;
+  border-color: var(--navy);
+  box-shadow:
+    0 0 0 4px rgba(30, 58, 138, 0.16),
+    0 10px 22px -10px rgba(30, 58, 138, 0.28);
+}
+
+.pw-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.pw-box input {
+  padding-inline-end: 46px;
+}
+
+.pw-toggle {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 50%;
+  transform: translateY(-50%) !important;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 9px;
+  background: rgba(30, 58, 138, 0.08) !important;
+  color: var(--navy) !important;
+  box-shadow: none !important;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.pw-toggle::before {
+  display: none !important;
+}
+
+.pw-toggle:hover {
+  background: rgba(30, 58, 138, 0.16) !important;
+  color: var(--navy-deep) !important;
+}
+
+/* =========================================================
+   الأزرار الكحلية بلمعة ضوئية ثابتة الأبعاد
+   ========================================================= */
+button {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #1e3a8a 0%, #0b1936 100%);
+  color: #ffffff;
+  padding: 11px 22px;
+  font-weight: 600;
+  min-height: 45px;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.25s var(--spring), box-shadow 0.25s ease, filter 0.2s ease;
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -85%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: skewX(-24deg);
+  transition: left 0.6s var(--glide);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: 0 14px 28px -6px rgba(30, 58, 138, 0.55);
+  }
+  button:hover::before {
+    left: 140%;
+  }
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+button:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+nav button, #csv, #csv + button {
+  background: rgba(226, 236, 252, 0.85);
+  color: var(--navy);
+  border: 1px solid rgba(30, 58, 138, 0.15);
+  box-shadow: 0 4px 12px -4px rgba(9, 19, 38, 0.1);
+}
+
+nav button:hover, #csv:hover, #csv + button:hover {
+  background: #ffffff;
+  color: var(--navy-deep);
+  border-color: var(--navy);
+  box-shadow: 0 10px 20px -6px rgba(30, 58, 138, 0.25);
+}
+
+.red {
+  background: linear-gradient(135deg, #fff1f0 0%, #ffe2df 100%);
+  color: #a92e36;
+  border: 1px solid rgba(169, 46, 54, 0.18);
+  box-shadow: 0 6px 16px -6px rgba(169, 46, 54, 0.22);
+}
+
+.red:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 24px -6px rgba(220, 38, 38, 0.45);
+}
+
+form > button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  grid-column: 1 / -1;
+}
+
+#deputy { grid-column: 1 / -1; }
+#request > label { grid-column: 1 / -1; }
+#app > label { max-width: 190px; margin-bottom: 24px; }
+
+/* =========================================================
+   بطاقات الطلبات الفردية (Articles)
+   ========================================================= */
+article {
+  position: relative;
+  border: 1px solid rgba(30, 58, 138, 0.14);
+  border-radius: 18px;
+  padding: 20px;
+  margin: 14px 0;
+  background: rgba(255, 255, 255, 0.94);
+  overflow-wrap: anywhere;
+  box-shadow: 0 8px 20px -10px rgba(9, 19, 38, 0.14);
+  transition: transform 0.3s var(--glide), box-shadow 0.3s ease, border-color 0.3s ease;
+  animation: tileDrop 0.45s var(--glide) both;
+}
+
+article::before {
+  content: "";
+  position: absolute;
+  inset-block: 14px;
+  inset-inline-start: 0;
+  width: 4px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, var(--sky-glow), var(--navy));
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  article:hover {
+    transform: translateX(-4px);
+    border-color: rgba(30, 58, 138, 0.38);
+    box-shadow: 0 16px 32px -12px rgba(9, 19, 38, 0.2);
+  }
+  article:hover::before {
+    opacity: 1;
+  }
+}
+
+article p { margin: 8px 0; }
+article small { display: block; margin-bottom: 8px; }
+small { color: var(--muted); }
+
+/* =========================================================
+   الشارات المتوهجة (Status Tags)
+   ========================================================= */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 13px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulseBeacon 2s ease-in-out infinite;
+}
+
+.approved {
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  color: #146343;
+  box-shadow: 0 0 14px -3px rgba(20, 99, 67, 0.35);
+}
+
+.rejected {
+  background: linear-gradient(135deg, #fee2e2, #fecaca);
+  color: #a52e37;
+  box-shadow: 0 0 14px -3px rgba(165, 46, 55, 0.35);
+}
+
+.deputy, .manager {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #94620e;
+  box-shadow: 0 0 14px -3px rgba(148, 98, 14, 0.32);
+}
+
+#requests {
+  margin-top: 18px;
+}
+
+/* =========================================================
+   صفحة تسجيل الدخول — كحلية ومتزنة الأبعاد
+   ========================================================= */
+main:has(>.login) {
+  min-height: calc(100dvh - 115px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding-block: 24px 40px;
+}
+
+main:has(>.login)::before {
+  content: 'مساحة عمل واحدة.\A إدارة إجازات أسهل.';
+  white-space: pre-line;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: clamp(380px, 56vh, 520px);
+  padding: clamp(32px, 4.5vw, 56px);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 12% 88%, rgba(56, 189, 248, 0.48), transparent 55%),
+    radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.32), transparent 50%),
+    linear-gradient(145deg, #172e6b 0%, #091326 100%);
+  color: #fff;
+  font-size: clamp(28px, 3.4vw, 48px);
+  font-weight: 700;
+  line-height: 1.45;
+  box-shadow:
+    0 32px 68px -18px rgba(9, 19, 38, 0.48),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28);
+  animation: tileDrop 0.65s var(--glide) both;
+}
+
+.login {
+  width: 100%;
+  max-width: 450px;
+  justify-self: center;
+  margin: 0;
+  padding: clamp(28px, 4vw, 42px);
+  border-radius: 28px;
+  background: var(--paper-hi);
+  backdrop-filter: blur(24px);
+  box-shadow:
+    0 30px 64px -18px rgba(9, 19, 38, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.login form {
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.login button[type="submit"],
+.login form > button {
+  width: 100%;
+  justify-self: stretch;
+  margin-top: 4px;
+  min-height: 50px;
+  font-size: 16px;
+}
+
+.login h1 {
+  font-size: clamp(24px, 2.5vw, 30px);
+  margin-bottom: 22px;
+}
+
+.login h1::after {
+  content: 'أدخل بيانات حسابك للوصول إلى مساحة العمل';
+  display: block;
+  width: auto;
+  height: auto;
+  background: none;
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 8px;
+  letter-spacing: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================================
+   التجاوب ومنع أي هزة على الموبايل والتابلت
+   ========================================================= */
+@media (max-width: 960px) {
+  .wrap { width: calc(100% - 36px); }
+  .grid { grid-template-columns: 1fr; }
+  .hero { min-height: 200px; }
+
+  main:has(>.login) {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 22px;
+    min-height: calc(100dvh - 105px);
+  }
+
+  main:has(>.login)::before {
+    min-height: 150px;
+    padding: 26px 28px;
+    border-radius: 22px;
+    font-size: clamp(24px, 4.5vw, 32px);
+    line-height: 1.4;
+  }
+
+  .login {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 640px) {
+  body::before, body::after {
+    display: none;
+  }
+
+  section, article, .hero, main, .grid > * {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  section:hover, article:hover, .hero:hover, button:hover {
+    transform: none !important;
+  }
+
+  header { padding-inline: 10px; top: 8px; margin-top: 8px; }
+  .wrap { width: calc(100% - 20px); }
+  header .wrap { padding-inline: 14px; border-radius: 18px; }
+  .line { min-height: 68px; flex-wrap: wrap; padding: 10px 0; }
+  .brand-icon { width: 38px; height: 38px; font-size: 22px; }
+  .brand b { font-size: 21px; }
+  nav { gap: 6px; flex-wrap: wrap; }
+  nav button { padding: 8px 12px; }
+  main { padding: 20px 0 48px; }
+  section, .login { padding: 22px 18px; border-radius: 20px; }
+  form { grid-template-columns: 1fr; }
+  .pair { grid-template-columns: 1fr; }
+  form > button { width: 100%; }
+  .hero strong { font-size: 60px; }
+  article { padding: 15px; }
+  input, select { font-size: 16px; }
+
+  main:has(>.login) {
+    min-height: auto;
+    padding-block: 16px 32px;
+    gap: 16px;
+  }
+
+  main:has(>.login)::before {
+    min-height: 115px;
+    padding: 20px;
+    border-radius: 18px;
+    font-size: 22px;
+  }
+}
+
+@media print {
+  body::before, body::after, header, button, form, #app > label { display: none !important; }
+  body { background: white; }
+  .wrap { width: 100%; }
+  section, article { box-shadow: none; break-inside: avoid; backdrop-filter: none; }
+  .hero { background: white; color: black; }
+  .hero strong { color: black; text-shadow: none; }
+}
